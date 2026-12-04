@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.accidental-install/
+*.tsbuildinfo

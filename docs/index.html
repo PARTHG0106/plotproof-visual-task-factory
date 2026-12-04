@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="PlotProof: an inspectable factory for chart reasoning tasks, with retained vision-model evidence and a narrated demonstration.">
+  <title>PlotProof — demonstration and evidence</title>
+  <style>
+    :root{color-scheme:light;--ink:#182a39;--muted:#526471;--accent:#266b9c;--paper:#faf9f5;--line:#d7dfe3}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+    main{max-width:1040px;margin:auto;padding:42px 24px 64px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px}
+    .brand{font-weight:750;font-size:24px;letter-spacing:-.6px}.eyebrow{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1.3px;margin:38px 0 10px}
+    h1{font:clamp(32px,5vw,56px)/1.12 Georgia,serif;letter-spacing:-1.3px;max-width:850px;margin:0 0 20px}h2{font-size:23px;margin:32px 0 12px}
+    p{max-width:860px;margin:12px 0}a{color:var(--accent);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+    video{display:block;width:100%;aspect-ratio:16/9;background:#182a39;border-radius:10px;box-shadow:0 8px 32px #182a3914;margin-top:28px}
+    .note{font-size:14px;color:var(--muted);margin-top:12px}.links{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.links a{display:inline-block;padding:10px 17px;border:1px solid var(--line);border-radius:6px;background:white;text-decoration:none;font-weight:600}.links a:first-child{background:var(--ink);color:white;border-color:var(--ink)}
+    .facts{display:flex;flex-wrap:wrap;gap:24px;border-block:1px solid var(--line);padding:20px 0;margin-top:30px}.facts span{flex:1;min-width:170px;font-size:14px;color:var(--muted)}.facts strong{display:block;color:var(--ink);font-size:25px;font-weight:650}
+    footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;font-size:14px;color:var(--muted)}code{font-size:.88em;overflow-wrap:anywhere}
+    @media(max-width:550px){main{padding:24px 18px 40px}header{align-items:flex-start}header a{font-size:14px}.eyebrow{margin-top:26px}.facts{gap:14px}.facts span{min-width:120px}}
+  </style>
+</head>
+<body>
+<main>
+  <header><span class="brand">PlotProof</span><a href="https://github.com/PARTHG0106/plotproof-visual-task-factory">View source repository</a></header>
+  <p class="eyebrow">Innodata AI Hackathon · Track 2</p>
+  <h1>Does the answer follow the chart’s evidence?</h1>
+  <p>PlotProof generates a base chart, a controlled evidence change, and a style change. Two answer interpreters and a saved-image audit check each task before a vision model sees its image and question.</p>
+  <video controls preload="metadata" playsinline aria-label="PlotProof narrated demonstration, two minutes forty-three seconds">
+    <source src="https://github.com/PARTHG0106/plotproof-visual-task-factory/releases/download/submission-2026-12-04/PlotProof_Walkthrough_20261204.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="https://github.com/PARTHG0106/plotproof-visual-task-factory/releases/download/submission-2026-12-04/PlotProof_Walkthrough_20261204.mp4">Download the MP4 walkthrough</a>.
+  </video>
+  <p class="note">2:43 · Edited actual-application screenshots with synthesized narration. Model inference shown is historical and recorded. This is not a new GPU run.</p>
+  <nav class="links" aria-label="Submission materials">
+    <a href="https://github.com/PARTHG0106/plotproof-visual-task-factory/releases/tag/submission-2026-12-04">Dated release and evidence</a>
+    <a href="https://github.com/PARTHG0106/plotproof-visual-task-factory/releases/download/submission-2026-12-04/PlotProof_Submission_Final_20261204.pdf">Presentation PDF</a>
+    <a href="https://github.com/PARTHG0106/plotproof-visual-task-factory/blob/codex/submission/docs/DEMO_SCRIPT.md">Demo outline</a>
+  </nav>
+  <div class="facts" aria-label="Retained evidence inventory">
+    <span><strong>1,080</strong>retained bulk-suite tasks</span>
+    <span><strong>300</strong>matched tasks per model</span>
+    <span><strong>2</strong>recorded model sizes</span>
+  </div>
+  <h2>Inspect the evidence</h2>
+  <p>The retained Qwen3-VL comparison scored 152/300 correct for 2B (50.7%) and 203/300 for 4B (67.7%). The +17.0-point difference has a paired group-bootstrap 95% interval of +10.0 to +23.7 points. The release keeps raw responses, failed answers, frozen tasks and provenance; its offline verifier re-scores those responses without model calls.</p>
+  <p>These findings cover controlled synthetic charts and one selected cohort. They do not establish general reliability on business reports. The updated inference dependencies passed a CPU fixture; updated CUDA/T4 execution remains unverified.</p>
+  <p><a href="https://github.com/PARTHG0106/plotproof-visual-task-factory/blob/codex/submission/docs/DELIVERY_20261204.md">Read delivery and verification instructions</a> for checks, limitations and restoring the retained data into the local dashboard.</p>
+  <footer>4 December 2026 delivery record. Release asset availability is recorded on the dated release page. No hackathon-form submission is claimed here.</footer>
+</main>
+</body>
+</html>

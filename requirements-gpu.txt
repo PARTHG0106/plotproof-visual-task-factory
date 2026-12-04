@@ -1,0 +1,4 @@
+# Use Kaggle's preinstalled CUDA PyTorch build; do not replace it with CPU wheels.
+-r requirements.txt
+transformers==5.10.1
+accelerate==1.15.0

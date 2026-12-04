@@ -1,0 +1,18 @@
+# Local Kaggle credentials
+/kaggle*.json
+/.secrets/
+/.local/
+
+# Downloaded run outputs and Python caches
+/remote-output/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+/data/
+/web/node_modules/
+/web/dist/
+/.pytest_cache/
+/build/
+/*.egg-info/

@@ -1,0 +1,16 @@
+services:
+  plotproof:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      PLOTPROOF_DATA_DIR: /app/data
+      PLOTPROOF_API_KEY: ${PLOTPROOF_API_KEY:-}
+      PLOTPROOF_BASE_URL: ${PLOTPROOF_BASE_URL:-https://api.openai.com/v1}
+      PLOTPROOF_ACCESS_PASSWORD: ${PLOTPROOF_ACCESS_PASSWORD:-}
+      PLOTPROOF_ALLOWED_HOSTS: ${PLOTPROOF_ALLOWED_HOSTS:-}
+      PLOTPROOF_ALLOWED_ORIGINS: ${PLOTPROOF_ALLOWED_ORIGINS:-}
+      PLOTPROOF_JOB_HOST: plotproof-local
+    restart: unless-stopped
