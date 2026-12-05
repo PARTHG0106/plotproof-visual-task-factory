@@ -42,7 +42,7 @@
   </div>
   <h2>Inspect the evidence</h2>
   <p>The retained Qwen3-VL comparison scored 152/300 correct for 2B (50.7%) and 203/300 for 4B (67.7%). The +17.0-point difference has a paired group-bootstrap 95% interval of +10.0 to +23.7 points. The release keeps raw responses, failed answers, frozen tasks and provenance; its offline verifier re-scores those responses without model calls.</p>
-  <p>These findings cover controlled synthetic charts and one selected cohort. They do not establish general reliability on business reports. The updated inference dependencies passed a CPU fixture; updated CUDA/T4 execution remains unverified.</p>
+  <p>These findings cover controlled synthetic charts and one selected cohort. They do not establish general reliability on business reports. The updated inference dependencies passed a CPU fixture and a separate T4 compatibility check: three actual 2B requests, 3/3 correct, using Transformers 5.10.1 and Accelerate 1.15.0. <a href="https://github.com/PARTHG0106/plotproof-visual-task-factory/blob/codex/submission/docs/GPU_VERIFICATION_20261205.md">Inspect the GPU verification and supplemental evidence</a>.</p>
   <p><a href="https://github.com/PARTHG0106/plotproof-visual-task-factory/blob/codex/submission/docs/DELIVERY_20261204.md">Read delivery and verification instructions</a> for checks, limitations and restoring the retained data into the local dashboard.</p>
   <footer>4 December 2026 delivery record. Hack2skill marks the prototype as Submitted. Public release assets and browser video playback have been verified.</footer>
 </main>

@@ -12,6 +12,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -45,16 +46,16 @@ def main() -> int:
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONUTF8"] = "1"
 
-    # A fresh private configuration directory avoids other account profiles.
-    config_dir = PROJECT_ROOT / ".local" / "kaggle-config"
-    config_dir.mkdir(parents=True, exist_ok=True)
-    env["KAGGLE_CONFIG_DIR"] = str(config_dir)
     env.pop("KAGGLE_API_TOKEN", None)
 
-    result = subprocess.run(
-        [executable, *args], env=env, capture_output=True,
-        text=True, encoding="utf-8", errors="replace", check=False,
-    )
+    # Keep CLI configuration isolated for this invocation, including cleanup on
+    # failure. PLOTPROOF_KAGGLE_PROFILE selects the credentials read above.
+    with tempfile.TemporaryDirectory(prefix="plotproof-kaggle-cli-") as config_dir:
+        env["KAGGLE_CONFIG_DIR"] = config_dir
+        result = subprocess.run(
+            [executable, *args], env=env, capture_output=True,
+            text=True, encoding="utf-8", errors="replace", check=False,
+        )
     for output, stream in ((result.stdout, sys.stdout), (result.stderr, sys.stderr)):
         if output:
             print(output.replace(key, "[REDACTED]"), end="", file=stream)
